@@ -17,6 +17,7 @@ const HoverCardArrow = React.forwardRef<
     {...props}
   />
 ))
+HoverCardArrow.displayName = HoverCardPrimitive.Arrow.displayName
 
 const HoverCardContent = React.forwardRef<
   React.ElementRef<typeof HoverCardPrimitive.Content>,

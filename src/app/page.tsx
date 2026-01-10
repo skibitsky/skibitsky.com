@@ -5,7 +5,6 @@ import Background from '@/components/background'
 import gleb from '../../public/gleb.svg'
 import Image from 'next/image'
 import SocialLink from '@/components/social-link'
-import instaQr from './../../public/insta.webp'
 import xQr from './../../public/x.png'
 
 const garamond = EB_Garamond({ subsets: ['latin'], display: 'swap' })
@@ -13,7 +12,7 @@ const garamond = EB_Garamond({ subsets: ['latin'], display: 'swap' })
 //export const revalidate = 86400 // 24 hours
 export const revalidate = 0
 
-const Location = async () => {
+async function Location() {
   const res = await fetch('https://skibitsky.com/api/location')
   const body = await res.json()
 
@@ -21,7 +20,7 @@ const Location = async () => {
 }
 
 
-export default async () => {
+export default async function Home() {
   return (
     <>
       <Background color="home-background"/>
@@ -35,11 +34,10 @@ export default async () => {
               <div className="space-y-3 lg:text-xl">
                 <Greetings/>
                 <p>
-                  {/* @ts-expect-error Async Server Component */}
-                  Today I am in <Location />, you can follow me on <SocialLink color="social-instagram" href="https://www.instagram.com/gleb.skibitsky/" text="Instagram" image={instaQr} imageAlt="@gleb.skibitsky"/> or <SocialLink color="social-twitter" href="https://twitter.com/skibitsky/" text="Twitter" image={xQr} imageAlt="@skibitsky"/> for updates.
+                  Today I am in <Location />, you can follow me on <SocialLink color="social-twitter" href="https://twitter.com/skibitsky/" text="Twitter" image={xQr} imageAlt="@skibitsky"/> for updates.
                 </p>
                 <p className="pt-6">
-                  I build tools for better web3 user experience at <a className="font-bold hover:underline" href="https://reown.com">Reown</a>.
+                  I build tools for better web3 user experience at <a className="font-bold hover:underline" href="https://walletconnect.com">WalletConnect</a>.
                 </p>
                 <p>
                   My latest pet project is <a className="font-bold hover:underline" href="https://filekey.io">Filekey</a> — a simple file sharing service that

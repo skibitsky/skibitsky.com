@@ -15,7 +15,7 @@ interface HoverState {
   left: number
 }
 
-export default () => {
+export default function Menu() {
   const [active, setActive] = useState<HoverState | null>(null)
   const [opacity, setOpacity] = useState(0)
   const containerRef = useRef<HTMLDivElement>(null)

@@ -15,6 +15,6 @@ function getGreeting(): string {
   }
 }
 
-export default () => (
-  <p>{getGreeting()}, I am a traveller and software engineer from 🇱🇹 Lithuania.</p>
-)
+export default function Greetings() {
+  return <p>{getGreeting()}, I am a traveller and software engineer from 🇱🇹 Lithuania.</p>
+}

@@ -11,7 +11,7 @@ interface Props {
   imageAlt: string
 }
 
-export default ({text, color, href, image, imageAlt}: Props) => {
+export default function SocialLink({text, color, href, image, imageAlt}: Props) {
   const textClassName = `text-${color} font-medium hover:underline`
   return (
     <HoverCard openDelay={300}>

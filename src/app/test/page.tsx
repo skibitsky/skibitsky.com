@@ -1,6 +1,6 @@
 import Background from '@/components/background'
 
-export default () => {
+export default function TestPage() {
   return (
     <>
       <Background color="home-b"/>

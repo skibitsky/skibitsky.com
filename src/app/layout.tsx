@@ -1,23 +1,27 @@
 import './globals.css'
-import { Inter, Nunito } from 'next/font/google'
-import { Analytics } from "@vercel/analytics/react"
+import type { Metadata, Viewport } from 'next'
+import { Klee_One } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/react'
 
-const inter = Inter({ subsets: ['latin']})
-const nunito = Nunito({ subsets: ['latin'], display: 'swap' })
+const klee = Klee_One({ subsets: ['latin'], weight: '600', display: 'swap' })
 
-export const metadata = {
-  title: 'Gleb Skibitsky',
-  description: 'Personal website of Gleb Skibitksy.',
+export const metadata: Metadata = {
+  metadataBase: new URL('https://skibitsky.com'),
+  title: 'Gleb',
+  description: 'Gleb is playing and making games. He’s also on Twitter.',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#8fc07c' },
+    { media: '(prefers-color-scheme: dark)', color: '#21433c' },
+  ],
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${nunito.className} relative h-screen w-screen flex-col items-center justify-center bg-center overflow-x-hidden`}>
+      <body className={klee.className}>
         {children}
         <Analytics />
       </body>

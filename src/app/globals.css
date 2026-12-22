@@ -1,3 +1,180 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+:root {
+  color-scheme: light dark;
+  --ground: #8fc07c;
+  --pressed: #7cad69;
+  --shadow: #6d9f5e;
+  --blade: #72a861;
+  --coat: #fffdf6;
+  --coat-shade: #e0ddd9;
+  --dark: #37333f;
+  --dark-shade: #2b2833;
+  --tan: #e68d43;
+  --tan-shade: #c87738;
+  --outline: #24212c;
+  --ink: #24212c;
+
+  --word: min(56vw, 84svh, 920px);
+  --unit: calc(var(--word) / 640);
+  --baseline: calc(50svh + 58 * var(--unit));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #21433c;
+    --pressed: #18332d;
+    --shadow: #142c28;
+    --blade: #31594f;
+    --coat: #ece9f0;
+    --coat-shade: #c5c3d1;
+    --dark: #3b3850;
+    --dark-shade: #2d2b3f;
+    --tan: #d0854a;
+    --tan-shade: #a9683b;
+    --outline: #11131b;
+    --ink: #ece9f0;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --word: min(84vw, 62svh);
+    --baseline: 42svh;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+.lawn {
+  position: fixed;
+  inset: 0;
+  color: var(--ink);
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lawn[data-cursor='dog'] {
+  cursor: grab;
+}
+
+.lawn[data-cursor='holding'] {
+  cursor: grabbing;
+}
+
+.lawn canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.picture {
+  position: absolute;
+  left: calc(50vw - var(--word) / 2);
+  top: calc(var(--baseline) - 315 * var(--unit));
+  width: var(--word);
+  overflow: visible;
+}
+
+.lawn[data-awake] .picture {
+  opacity: 0;
+}
+
+.picture .shadow {
+  fill: var(--shadow);
+}
+
+.picture .outline {
+  fill: var(--outline);
+}
+
+.picture .coat {
+  fill: var(--coat);
+}
+
+.picture .dark {
+  fill: var(--dark);
+}
+
+.picture .tan {
+  fill: var(--tan);
+}
+
+.picture .coat-shade {
+  fill: var(--coat-shade);
+}
+
+.picture .dark-shade {
+  fill: var(--dark-shade);
+}
+
+.picture .tan-shade {
+  fill: var(--tan-shade);
+}
+
+h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+p {
+  position: absolute;
+  left: calc(50vw - var(--word) / 2 + 186 * var(--unit));
+  top: calc(var(--baseline) + 42 * var(--unit));
+  font-size: clamp(20px, calc(28 * var(--unit)), 38px);
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.line {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .part {
+    display: block;
+  }
+}
+
+[data-word] {
+  display: inline-block;
+}
+
+a {
+  position: relative;
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-touch-callout: default;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  inset: -0.35em -0.5em;
+  min-height: 44px;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
